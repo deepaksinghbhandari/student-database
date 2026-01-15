@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Management | ABC School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-6">
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-slate-800">Students <span class="text-blue-600">Management</span></h1>
+            <p class="text-slate-500 text-sm mt-1" id="totalCount">Total Students: 0</p>
+        </div>
+        <div class="flex gap-3">
+            <a href="/register" class="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition">
+                + Add New Student
+            </a>
+            <a href="/" class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg font-medium hover:bg-slate-300 transition">
+                Back Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Students Table -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div id="emptyMessage" class="p-12 text-center" style="display: none;">
+            <p class="text-slate-500 text-lg">No students registered yet.</p>
+            <a href="/register" class="text-blue-600 font-semibold hover:underline mt-2 inline-block">Register a new student</a>
+        </div>
+
+        <div id="tableContainer" class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-slate-700">Name</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-slate-700">Email</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-slate-700">Phone</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-slate-700">Class</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-slate-700">Status</th>
+                    <th class="px-6 py-4 text-center text-sm font-semibold text-slate-700">Fees</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-slate-700">Avg Marks</th>
+                    <th class="px-6 py-4 text-center text-sm font-semibold text-slate-700">Actions</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200" id="studentTableBody">
+                <!-- Students will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    loadStudents();
+    });
+
+    function loadStudents() {
+    // Fetch students from API endpoint
+    fetch('/api/students')
+    .then(response => {
+    if (!response.ok) {
+    throw new Error('Network response was not ok');
+    }
+    return response.json();
+    })
+    .then(students => {
+    displayStudents(students);
+    })
+    .catch(error => {
+    console.error('Error loading students:', error);
+    showEmptyState();
+    });
+    }
+
+    function displayStudents(students) {
+    const tableBody = document.getElementById('studentTableBody');
+    const emptyMessage = document.getElementById('emptyMessage');
+    const totalCount = document.getElementById('totalCount');
+
+    if (!students || students.length === 0) {
+    showEmptyState();
+    return;
+    }
+
+    tableBody.innerHTML = '';
+    totalCount.textContent = `Total Students: ${students.length}`;
+
+    students.forEach(student => {
+    const average = (student.mathMarks + student.scienceMarks + student.englishMarks + student.computerMarks) / 4;
+    const statusColor = student.status === 'Active' ? 'bg-green-100 text-green-700' :
+    student.status === 'Inactive' ? 'bg-yellow-100 text-yellow-700' :
+    'bg-red-100 text-red-700';
+    const feesColor = student.feesPaid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700';
+    const feesText = student.feesPaid ? '✓ Paid' : '✗ Pending';
+
+    const row = document.createElement('tr');
+    row.className = 'hover:bg-slate-50 transition';
+    row.innerHTML = `
+    <td class="px-6 py-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center">
+                <span class="text-blue-600 font-bold text-sm">${student.name.charAt(0).toUpperCase()}</span>
+            </div>
+            <span class="font-semibold text-slate-800">${student.name}</span>
+        </div>
+    </td>
+    <td class="px-6 py-4 text-slate-600 text-sm">${student.email}</td>
+    <td class="px-6 py-4 text-slate-600 text-sm">${student.phone}</td>
+    <td class="px-6 py-4">
+        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">${student.studentClass}</span>
+    </td>
+    <td class="px-6 py-4">
+        <span class="px-3 py-1 rounded-full text-xs font-bold ${statusColor}">${student.status}</span>
+    </td>
+    <td class="px-6 py-4 text-center">
+        <span class="px-3 py-1 rounded-full text-xs font-bold ${feesColor}">${feesText}</span>
+    </td>
+    <td class="px-6 py-4 text-slate-600 text-sm font-semibold">
+        ${average.toFixed(2)}
+    </td>
+    <td class="px-6 py-4">
+        <div class="flex justify-center gap-2">
+            <a href="/student/edit/${student.id}" class="px-3 py-1 bg-blue-600 text-white text-xs rounded font-semibold hover:bg-blue-700 transition">
+                Edit
+            </a>
+            <button onclick="deleteStudent('${student.id}')" class="px-3 py-1 bg-red-600 text-white text-xs rounded font-semibold hover:bg-red-700 transition">
+                Delete
+            </button>
+        </div>
+    </td>
+    `;
+    tableBody.appendChild(row);
+    });
+    }
+
+    function showEmptyState() {
+    const emptyMessage = document.getElementById('emptyMessage');
+    const tableContainer = document.getElementById('tableContainer');
+
+    emptyMessage.style.display = 'block';
+    tableContainer.style.display = 'none';
+    document.getElementById('totalCount').textContent = 'Total Students: 0';
+    }
+
+    function deleteStudent(studentId) {
+    if (confirm('Are you sure you want to delete this student?')) {
+    fetch(`/student/delete/${studentId}`, {
+    method: 'POST',
+    headers: {
+    'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    })
+    .then(response => {
+    if (response.ok) {
+    alert('Student deleted successfully!');
+    loadStudents(); // Reload the list
+    } else {
+    alert('Failed to delete student');
+    }
+    })
+    .catch(error => {
+    console.error('Error:', error);
+    alert('Error deleting student');
+    });
+    }
+    }
+</script>
+</body>
+</html>

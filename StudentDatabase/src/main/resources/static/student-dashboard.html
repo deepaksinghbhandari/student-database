@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ABC School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-6">
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-slate-800">Student <span class="text-blue-600">Dashboard</span></h1>
+            <p class="text-slate-500 text-sm mt-1" id="welcomeMsg"></p>
+        </div>
+        <div class="flex gap-3">
+            <a href="/students" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition">
+                All Students
+            </a>
+            <a href="/logout" class="px-4 py-2 bg-red-50 text-red-600 rounded-lg font-medium hover:bg-red-100 transition">
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Student Info Card -->
+        <div class="lg:col-span-1">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <span class="text-blue-600 text-3xl font-bold" id="studentInitial">S</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 text-center" id="studentName">Student Name</h2>
+                <p class="text-slate-500 text-sm text-center" id="studentEmail">email@school.com</p>
+
+                <div class="mt-6 pt-6 border-t border-slate-100 space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500">Email:</span>
+                        <span class="font-semibold text-slate-700" id="emailDisplay">email@school.com</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500">Phone:</span>
+                        <span class="font-semibold text-slate-700" id="phoneDisplay">+91-XXXXXXXXXX</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500">Class:</span>
+                        <span class="font-semibold text-slate-700" id="classDisplay">10-A</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500">Status:</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold" id="statusDisplay">Active</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500">Fees Paid:</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-700" id="feesDisplay">No</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marks Cards -->
+        <div class="lg:col-span-2">
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Mathematics</p>
+                    <p class="text-4xl font-black text-blue-600 mt-2" id="mathMarks">0</p>
+                    <div class="mt-2 bg-slate-100 rounded-full h-2">
+                        <div class="bg-blue-600 h-2 rounded-full transition-all" id="mathBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Science</p>
+                    <p class="text-4xl font-black text-green-600 mt-2" id="scienceMarks">0</p>
+                    <div class="mt-2 bg-slate-100 rounded-full h-2">
+                        <div class="bg-green-600 h-2 rounded-full transition-all" id="scienceBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">English</p>
+                    <p class="text-4xl font-black text-purple-600 mt-2" id="englishMarks">0</p>
+                    <div class="mt-2 bg-slate-100 rounded-full h-2">
+                        <div class="bg-purple-600 h-2 rounded-full transition-all" id="englishBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Computer</p>
+                    <p class="text-4xl font-black text-orange-600 mt-2" id="computerMarks">0</p>
+                    <div class="mt-2 bg-slate-100 rounded-full h-2">
+                        <div class="bg-orange-600 h-2 rounded-full transition-all" id="computerBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Summary -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Academic Summary</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <p class="text-slate-500 text-sm">Average Score</p>
+                        <p class="text-2xl font-bold text-blue-600 mt-1" id="averageScore">0</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <p class="text-slate-500 text-sm">Total Marks</p>
+                        <p class="text-2xl font-bold text-green-600 mt-1" id="totalMarks">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FIX: Move script inside proper <script> tag -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const studentId = urlParams.get('id');
+
+    if (!studentId) {
+    window.location.href = '/student-login.html';
+    return;
+    }
+
+    // Fetch student data
+    fetch(`/api/students/${studentId}`)
+    .then(res => {
+    if (!res.ok) throw new Error('Student not found');
+    return res.json();
+    })
+    .then(student => {
+    // Update student info
+    document.getElementById('studentName').textContent = student.name;
+    document.getElementById('welcomeMsg').textContent = `Welcome back, ${student.name}!`;
+    document.getElementById('studentInitial').textContent = student.name.charAt(0).toUpperCase();
+    document.getElementById('studentEmail').textContent = student.email;
+    document.getElementById('emailDisplay').textContent = student.email;
+    document.getElementById('phoneDisplay').textContent = student.phone;
+    document.getElementById('classDisplay').textContent = student.studentClass;
+    document.getElementById('statusDisplay').textContent = student.status;
+
+    // Update marks
+    document.getElementById('mathMarks').textContent = student.mathMarks;
+    document.getElementById('mathBar').style.width = student.mathMarks + '%';
+
+    document.getElementById('scienceMarks').textContent = student.scienceMarks;
+    document.getElementById('scienceBar').style.width = student.scienceMarks + '%';
+
+    document.getElementById('englishMarks').textContent = student.englishMarks;
+    document.getElementById('englishBar').style.width = student.englishMarks + '%';
+
+    document.getElementById('computerMarks').textContent = student.computerMarks;
+    document.getElementById('computerBar').style.width = student.computerMarks + '%';
+
+    // Calculate total and average
+    const total = student.mathMarks + student.scienceMarks + student.englishMarks + student.computerMarks;
+    const average = total / 4;
+
+    document.getElementById('totalMarks').textContent = total;
+    document.getElementById('averageScore').textContent = average.toFixed(2);
+
+    // Update fees status
+    const feesEl = document.getElementById('feesDisplay');
+    feesEl.textContent = student.feesPaid ? 'Paid' : 'Unpaid';
+    feesEl.className = student.feesPaid
+    ? 'px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold'
+    : 'px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold';
+    })
+    .catch(err => {
+    console.error('Error loading data:', err);
+    alert('Error loading student data. Redirecting to login...');
+    window.location.href = '/student-login.html';
+    });
+    });
+</script>
+</body>
+</html>
